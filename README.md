@@ -4,7 +4,7 @@ Personal portfolio site for Muhammad Saad, an AI/ML Engineer focused on building
 grounded AI systems: RAG agents, machine learning models, and the backends that
 serve them in production.
 
-**Live site:** [Add your deployed URL here]
+**Live site:** (https://muhammad-saad-portfolio-website.vercel.app/)
 
 ## About
 
