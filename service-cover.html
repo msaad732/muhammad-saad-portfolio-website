@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Service Cover · Muhammad Saad</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 28px;
+        background: #0d0d0d;
+        font-family: Helvetica, Arial, sans-serif;
+        color: #eaeaea;
+      }
+      #stage { width: min(100%, 900px); }
+      svg { width: 100%; height: auto; display: block; }
+      .bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+      button {
+        background: #e89b52;
+        color: #1a1a1a;
+        border: 0;
+        padding: 11px 20px;
+        font: 600 14px Helvetica, Arial, sans-serif;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      button.ghost { background: transparent; color: #eaeaea; border: 1px solid #3a3a3a; }
+      p.hint { font-size: 13px; color: #8a8a8a; margin: 0; text-align: center; max-width: 640px; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <button onclick="download()">Download PNG (1600 x 1200)</button>
+      <button class="ghost" onclick="swapVariant()">Switch headline</button>
+    </div>
+    <p class="hint">
+      Click download for a ready to upload 4:3 PNG. "Switch headline" cycles through
+      three cover options so you can pick the one you like.
+    </p>
+
+    <div id="stage">
+      <svg id="cover" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200">
+        <rect width="1600" height="1200" fill="#171717" />
+        <rect x="48" y="48" width="1504" height="1104" fill="none" stroke="#2e2e2e" stroke-width="1" />
+
+        <!-- top rail -->
+        <circle cx="114" cy="139" r="6" fill="#e89b52" />
+        <text x="142" y="147" font-family="Helvetica, Arial, sans-serif" font-size="21"
+              letter-spacing="4.5" fill="#fafafa" font-weight="600">MUHAMMAD SAAD</text>
+        <text x="1490" y="147" text-anchor="end" font-family="Helvetica, Arial, sans-serif"
+              font-size="21" letter-spacing="4.5" fill="#8a8a8a">AI / ML ENGINEER</text>
+
+        <!-- headline -->
+        <text id="h1" x="110" y="520" font-family="Helvetica, Arial, sans-serif"
+              font-size="118" font-weight="700" letter-spacing="-2.5" fill="#fafafa">AI agents that</text>
+        <text id="h2" x="110" y="648" font-family="Helvetica, Arial, sans-serif"
+              font-size="118" font-weight="700" letter-spacing="-2.5" fill="#e89b52">cite their sources.</text>
+
+        <!-- sub -->
+        <text id="s1" x="110" y="752" font-family="Helvetica, Arial, sans-serif"
+              font-size="33" fill="#a8a8a8">Custom RAG systems grounded in your own data,</text>
+        <text id="s2" x="110" y="800" font-family="Helvetica, Arial, sans-serif"
+              font-size="33" fill="#a8a8a8">with a citation behind every answer.</text>
+
+        <!-- bottom -->
+        <line x1="110" y1="980" x2="1490" y2="980" stroke="#2e2e2e" stroke-width="1" />
+        <text x="110" y="1048" font-family="Helvetica, Arial, sans-serif" font-size="20"
+              letter-spacing="3.5" fill="#8a8a8a">LANGGRAPH  ·  CHROMADB  ·  FASTAPI  ·  DOCKER  ·  PYTHON</text>
+      </svg>
+    </div>
+
+    <script>
+      const variants = [
+        {
+          h1: "AI agents that", h2: "cite their sources.",
+          s1: "Custom RAG systems grounded in your own data,",
+          s2: "with a citation behind every answer.",
+        },
+        {
+          h1: "AI you can", h2: "actually trust.",
+          s1: "Retrieval grounded agents, built from your documents",
+          s2: "and shipped tested, deployed, and documented.",
+        },
+        {
+          h1: "From your data", h2: "to deployed.",
+          s1: "Custom LLM agents and RAG systems, owned end to end.",
+          s2: "You keep the code, the tests, and the pipeline.",
+        },
+      ]
+      let v = 0
+      function swapVariant() {
+        v = (v + 1) % variants.length
+        const d = variants[v]
+        for (const k of ["h1", "h2", "s1", "s2"]) {
+          document.getElementById(k).textContent = d[k]
+        }
+      }
+
+      function download() {
+        const svg = document.getElementById("cover")
+        const xml = new XMLSerializer().serializeToString(svg)
+        const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml)
+        const img = new Image()
+        img.onload = function () {
+          const c = document.createElement("canvas")
+          c.width = 1600
+          c.height = 1200
+          const ctx = c.getContext("2d")
+          ctx.drawImage(img, 0, 0, 1600, 1200)
+          c.toBlob(function (blob) {
+            const a = document.createElement("a")
+            a.href = URL.createObjectURL(blob)
+            a.download = "muhammad-saad-service-cover.png"
+            a.click()
+            URL.revokeObjectURL(a.href)
+          }, "image/png")
+        }
+        img.src = url
+      }
+    </script>
+  </body>
+</html>

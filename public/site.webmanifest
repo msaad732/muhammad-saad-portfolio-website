@@ -1,0 +1,17 @@
+{
+  "name": "Muhammad Saad — AI / Machine Learning Engineer",
+  "short_name": "Muhammad Saad",
+  "description": "AI/ML engineer building RAG agents, ML models, and reliable Python backends.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171717",
+  "theme_color": "#171717",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

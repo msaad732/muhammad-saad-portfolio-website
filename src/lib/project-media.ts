@@ -1,0 +1,12 @@
+// Project image assets, keyed by project id. Swap the src files in
+// public/projects/ to update; keep the keys in sync with content.ts ids.
+export const projectImages: Record<string, { src: string; alt: string }> = {
+  "scholar-agent": {
+    src: "/projects/scholar-agent.png",
+    alt: "Scholar Agent interface showing indexed papers, chunk count, and a cited answer in the chat",
+  },
+  "neo-classifier": {
+    src: "/projects/neo-classifier.png",
+    alt: "NEO hazard classifier interface with the natural-language chatbot",
+  },
+}
