@@ -58,6 +58,14 @@ export function TopBar() {
         </ul>
       </nav>
 
+      <a
+        href={person.resume}
+        download
+        className="ml-3 flex h-9 items-center border border-border px-3 text-[0.7rem] font-medium uppercase tracking-[0.13em] text-foreground transition-colors hover:border-ember hover:text-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"
+      >
+        Resume
+      </a>
+
       <div className="ml-3 border-l border-border pl-3">
         <ThemeToggle className="size-9 rounded-none" />
       </div>

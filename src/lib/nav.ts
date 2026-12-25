@@ -18,8 +18,8 @@ export type NavItem = {
 
 export const navItems: NavItem[] = [
   { title: "Intro", short: "Intro", url: "#intro", icon: UserCircleIcon },
-  { title: "Services", short: "Services", url: "#services", icon: SparklesIcon },
   { title: "Work", short: "Work", url: "#work", icon: Folder01Icon },
+  { title: "Services", short: "Services", url: "#services", icon: SparklesIcon },
   { title: "About", short: "About", url: "#about", icon: Profile02Icon },
   { title: "Experience", short: "Exp", url: "#experience", icon: Briefcase01Icon },
   { title: "Capabilities", short: "Skills", url: "#capabilities", icon: Layers01Icon },

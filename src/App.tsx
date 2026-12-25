@@ -25,8 +25,8 @@ function App() {
   return (
     <Layout>
       <Hero />
-      <Services />
       <SelectedWork />
+      <Services />
       <Experiments />
       <About />
       <Experience />

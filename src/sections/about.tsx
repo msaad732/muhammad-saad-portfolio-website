@@ -60,11 +60,11 @@ export function About() {
 
         <dl className="about-facts mt-14 grid border-y border-border sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
           <Fact label="Focus">LLMs / ML / Data / APIs</Fact>
-          <Fact label="Experience">2+ years</Fact>
+          <Fact label="Experience">ML internship + client projects</Fact>
           <Fact label="Location">Rawalpindi, Pakistan</Fact>
           <Fact label="Education">
             <span className="block">{education[0].degree}</span>
-            <span className="mt-1 block text-[0.62rem] text-muted-foreground">{education[1].degree}</span>
+            <span className="mt-1 block text-[0.62rem] text-muted-foreground">UET Taxila · Expected Jun 2027</span>
           </Fact>
         </dl>
       </div>

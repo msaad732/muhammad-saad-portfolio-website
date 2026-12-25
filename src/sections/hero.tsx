@@ -40,7 +40,7 @@ export function Hero() {
         <div className="mx-auto max-w-[92rem]">
           <div className="hero-chrome mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
             <span className="eyebrow text-foreground">{person.role}</span>
-            <span className="eyebrow text-muted-foreground">{person.yearsExperience} years · {person.location}</span>
+            <span className="eyebrow text-muted-foreground">{person.level} · {person.location}</span>
           </div>
 
           <h1 className="display w-full max-w-[15ch] text-[clamp(3.25rem,8.15vw,8.75rem)] text-foreground">
@@ -60,6 +60,9 @@ export function Hero() {
                     <ArrowUpRight01Icon className="size-4 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
                   </a>
                 </Magnetic>
+                <a href={person.resume} download className="hero-action btn-ghost-line">
+                  Download resume <ArrowDown01Icon className="size-4" />
+                </a>
                 <a href="#contact" className="hero-action btn-ghost-line">
                   Start a conversation <ArrowUpRight01Icon className="size-4" />
                 </a>

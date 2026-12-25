@@ -10,7 +10,8 @@ export const person = {
   shortRole: "ML Engineer",
   location: "Rawalpindi, Pakistan",
   email: "meizsaad732@gmail.com",
-  yearsExperience: "2+",
+  level: "Final-year CS student",
+  resume: "/Muhammad_Saad_Resume.pdf",
   status: "Open to AI/ML roles & collaborations",
   social: {
     linkedin: "https://linkedin.com/in/muhammadsaad732",
@@ -25,7 +26,7 @@ export const person = {
 } as const
 
 export const heroStats = [
-  { value: "3+", label: "Production AI/ML projects shipped" },
+  { value: "5", label: "AI, ML and data projects shipped" },
   { value: "351k+", label: "Records moved through ETL pipelines" },
   { value: "End-to-end", label: "Ownership from data to deployment" },
 ] as const
@@ -107,6 +108,38 @@ export const projects: Project[] = [
     demo: "https://neo-hazard-classifier-nlp-chatbot.vercel.app/",
     repo: "https://github.com/msaad732/NEO-Hazard-Classifier-NLP-Chatbot",
   },
+  {
+    id: "meme-coin-tracker",
+    index: "03",
+    name: "Solana Meme Coin Tracker",
+    category: "Client project · Live data pipeline",
+    problem:
+      "Meme coin data changes within seconds, and a client needed every tracked coin logged the same way so it could be analysed later.",
+    built:
+      "A Streamlit dashboard that logs every tracked Solana coin and refreshes the data every 30 seconds, computing over 30 features per tick. A connected Telegram listener brings in coin signals, and any coin can be added by pasting its token address.",
+    role: "Built the data pipeline, the feature calculations, the MySQL storage and the dashboard.",
+    tech: ["Python", "Streamlit", "MySQL", "SQLAlchemy", "Telegram"],
+    challenge:
+      "Keeping a growing log of many coins fresh on a 30 second cycle, while letting new coins join from Telegram signals or a pasted address without restarting anything.",
+    result:
+      "A live dashboard with three views: all coins, Telegram signals, and track-a-coin by address. Delivered to the client.",
+  },
+  {
+    id: "gmgn-whale-dashboard",
+    index: "04",
+    name: "GMGN Whale Intelligence Dashboard",
+    category: "Client project · Scraping and analytics",
+    problem:
+      "Working out how the wallets holding a token entered, and what they made, means opening each wallet by hand.",
+    built:
+      "A Streamlit dashboard where you paste a token address. Playwright opens GMGN in a browser and loads the token's holders, the app calculates each wallet's PnL and entry prices, then shows the results in a table and saves them to a database.",
+    role: "Built the scraper, the PnL and entry price calculations, the storage and the dashboard.",
+    tech: ["Python", "Playwright", "Streamlit", "SQLAlchemy", "SQLite"],
+    challenge:
+      "GMGN sits behind anti-bot protection, so the scraper works from a saved browser session and reads the site's network responses instead of parsing page HTML.",
+    result:
+      "Holder wallets, PnL and entry prices in one sortable table, stored for later analysis. Client work, so the source code is private.",
+  },
 ]
 
 // ── Capabilities ───────────────────────────────────────────────
@@ -187,7 +220,7 @@ export const capabilities: Capability[] = [
       "Schema joins, cleaning, and validation",
       "Dashboards and KPI reporting",
     ],
-    tech: ["PostgreSQL", "MySQL", "SQL Server", "Power BI", "Looker Studio"],
+    tech: ["PostgreSQL", "MySQL", "SQLAlchemy", "Playwright", "Power BI", "Looker Studio"],
     example: "351,684-record ETL at 99.5% completeness",
     ownership: "Owns data quality end-to-end",
   },
