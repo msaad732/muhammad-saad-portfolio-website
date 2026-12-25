@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 import { Layout } from "@/components/layout"
 import { Hero } from "@/sections/hero"
+import { LinkedInStrip } from "@/sections/linkedin"
 import { Services } from "@/sections/services"
 import { SelectedWork } from "@/sections/selected-work"
 import { Experiments } from "@/sections/experiments"
@@ -26,6 +27,7 @@ function App() {
     <Layout>
       <Hero />
       <SelectedWork />
+      <LinkedInStrip />
       <Services />
       <Experiments />
       <About />

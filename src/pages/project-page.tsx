@@ -82,6 +82,23 @@ export function ProjectPage() {
           className="mt-12"
         />
 
+        {project.video && (
+          <figure className="mt-10 overflow-hidden rounded-xl border border-border bg-black shadow-2xl shadow-black/20">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster={project.poster}
+              className="aspect-video w-full"
+            >
+              <source src={project.video} type="video/mp4" />
+            </video>
+            <figcaption className="border-t border-border bg-card px-4 py-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">
+              Walkthrough with voiceover
+            </figcaption>
+          </figure>
+        )}
+
         {/* case study body */}
         <div className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,.62fr)_minmax(0,.38fr)] lg:gap-16">
           <div className="space-y-12">

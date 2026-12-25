@@ -18,7 +18,7 @@ export const person = {
     github: "https://github.com/msaad732",
   },
   positioning:
-    "I build AI systems that stay grounded: RAG agents, ML models, and the backends that serve them.",
+    "I build LLM agents, ML models and data tools. Latest: a live Solana tracker and a wallet analytics dashboard, both built for clients.",
   intro: [
     "I build AI systems that stay grounded in real data and hold up in production.",
     "I focus on retrieval quality, reliable pipelines, and clean APIs.",
@@ -68,6 +68,8 @@ export type Project = {
   featured?: boolean
   demo?: string
   repo?: string
+  video?: string
+  poster?: string
 }
 
 export const projects: Project[] = [
@@ -123,6 +125,8 @@ export const projects: Project[] = [
       "Keeping a growing log of many coins fresh on a 30 second cycle, while letting new coins join from Telegram signals or a pasted address without restarting anything.",
     result:
       "A live dashboard with three views: all coins, Telegram signals, and track-a-coin by address. Delivered to the client.",
+    video: "/videos/meme-coin-tracker.mp4",
+    poster: "/videos/meme-coin-tracker-poster.jpg",
   },
   {
     id: "gmgn-whale-dashboard",
@@ -139,8 +143,25 @@ export const projects: Project[] = [
       "GMGN sits behind anti-bot protection, so the scraper works from a saved browser session and reads the site's network responses instead of parsing page HTML.",
     result:
       "Holder wallets, PnL and entry prices in one sortable table, stored for later analysis. Client work, so the source code is private.",
+    video: "/videos/gmgn-whale-dashboard.mp4",
+    poster: "/videos/gmgn-whale-dashboard-poster.jpg",
   },
 ]
+
+// ── Seen on LinkedIn ───────────────────────────────────────────
+// Add the real post URLs. A card only shows once its url is filled in.
+export const linkedinPosts = [
+  {
+    title: "Solana Meme Coin Tracker",
+    note: "Demo of the live tracker I built for a client.",
+    url: "",
+  },
+  {
+    title: "GMGN Whale Intelligence Dashboard",
+    note: "Demo of the wallet analytics dashboard I built for a client.",
+    url: "",
+  },
+] as const
 
 // ── Capabilities ───────────────────────────────────────────────
 export type Capability = {

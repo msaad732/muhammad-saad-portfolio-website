@@ -1,9 +1,11 @@
 import { ArrowDown01Icon, ArrowUpRight01Icon } from "hugeicons-react"
+import { Link } from "react-router-dom"
 import { Magnetic } from "@/components/magnetic"
 import { person, heroCapabilities, productionDomains, projects } from "@/lib/content"
 import { useGsap } from "@/lib/use-gsap"
 
 export function Hero() {
+  const latest = projects.find((p) => p.id === "meme-coin-tracker") ?? projects[0]
   const ref = useGsap<HTMLElement>(({ gsap, reduced }) => {
     if (reduced) return
 
@@ -76,19 +78,35 @@ export function Hero() {
 
           <div className="hero-archive mt-14 overflow-hidden border border-border bg-card sm:mt-18">
             <div className="hero-archive-inner grid min-h-[18rem] lg:grid-cols-[minmax(0,.64fr)_minmax(18rem,.36fr)]">
-              <div className="relative flex flex-col justify-between overflow-hidden border-b border-border p-6 sm:p-8 lg:border-b-0 lg:border-r">
-                <div className="pointer-events-none absolute -bottom-[.16em] -right-[.05em] select-none font-mono text-[clamp(7rem,18vw,18rem)] font-semibold leading-none tracking-[-0.08em] text-foreground/[0.035]" aria-hidden>
-                  01
-                </div>
+              <Link
+                to={`/projects/${latest.id}`}
+                aria-label={`Open ${latest.name} case study`}
+                className="group relative flex min-h-[18rem] flex-col justify-between overflow-hidden border-b border-border bg-black p-6 sm:p-8 lg:border-b-0 lg:border-r"
+              >
+                <video
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  poster="/videos/hero-poster.jpg"
+                  aria-hidden
+                  className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-1000 ease-out group-hover:scale-[1.02] motion-reduce:hidden"
+                >
+                  <source src="/videos/hero-loop.mp4" type="video/mp4" />
+                </video>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" aria-hidden />
                 <div className="relative flex items-center justify-between gap-6">
-                  <span className="eyebrow text-ember">Current feature</span>
-                  <span className="eyebrow text-muted-foreground">{projects[0].category}</span>
+                  <span className="eyebrow text-ember">Latest client work</span>
+                  <span className="eyebrow text-white/70">{latest.category}</span>
                 </div>
                 <div className="relative mt-16 max-w-4xl sm:mt-20">
-                  <p className="display text-[clamp(2rem,5vw,4.75rem)] text-foreground">{projects[0].name}</p>
-                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">{projects[0].built}</p>
+                  <p className="display text-[clamp(1.8rem,4vw,3.6rem)] text-white">{latest.name}</p>
+                  <p className="mt-3 inline-flex items-center gap-2 text-sm text-white/80">
+                    Watch the walkthrough <ArrowUpRight01Icon className="size-4" />
+                  </p>
                 </div>
-              </div>
+              </Link>
 
               <div className="grid divide-y divide-border">
                 {heroCapabilities.map((capability) => (
